@@ -5,6 +5,12 @@
 
 ---
 
+**Main result:** the interpretable B-cos model reaches 80.2% accuracy against 85.6% for the standard ResNet-50, with a close mean AUC (95.3% vs. 96.6%), and its explanations come from the model itself rather than from a separate method.
+
+[Slides (PDF)](CV_federici_fornetti_XAI_for_SCC.pdf) · [Notebook](CV_federici_fornetti.ipynb)
+
+> University project for the Computer Vision course (Sapienza, 2025-2026). Not a medical device.
+
 ## **Abstract & Motivation**
 Deep Learning has revolutionized medical imaging, achieving superhuman accuracy in diagnostic tasks. However, the clinical adoption of these models is often hindered by the **"Black Box" problem**: standard neural networks are opaque, making their decisions difficult for medical professionals to trust and verify.
 
@@ -58,7 +64,7 @@ We evaluated the models on an unseen Test Set. The comparison highlights the inh
 | | **Binary AUC (Mal vs Ben)** | 0.9427 | 0.9215 |
 | | **pAUC (Sensitivity ≥ 80%)** | 0.8926 | 0.8331 |
 
-> **Observation:** While the B-cos model shows a moderate drop in accuracy (~5%), it maintains a strong **AUC (>0.92)** for malignancy detection, making it a viable candidate for "Human-in-the-loop" diagnostic support where trust is paramount.
+> **Observation:** While the B-cos model shows a moderate drop in accuracy (~5%), it maintains a strong **AUC (>0.92)** for malignancy detection, which makes the approach worth exploring for human-in-the-loop support. Sensitivity is still too low for clinical use.
 
 ## **Visual Explanations: The "Glass Box" Advantage**
 Unlike post-hoc methods (like Grad-CAM) which only highlight *where* the model is looking, **B-cosification** provides inherently faithful explanations that resemble feature segmentation.
@@ -74,5 +80,3 @@ Unlike post-hoc methods (like Grad-CAM) which only highlight *where* the model i
 * **Dataset:** [HAM10000 (Human Against Machine)](https://www.kaggle.com/datasets/kmader/skin-cancer-mnist-ham10000)
 * **Method:** Arya et al., *"B-cosification: Transforming Deep Neural Networks to be Inherently Interpretable"* ([GitHub](https://github.com/shrebox/B-cosification))
 * **Architecture:** ResNet50 (He et al., 2016)
-
-
